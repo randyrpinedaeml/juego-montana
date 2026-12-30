@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matterhorn · Estación 05 Cirugía</title>
+<style>
+  :root{--oro:#f4b942;--u:min(1vw,1.7778vh)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#050a1c;color:#fff;overflow:hidden;font-family:"Avenir Next",Montserrat,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+  canvas{position:fixed;inset:0;display:block;touch-action:none}
+  .capa{position:fixed;inset:0;pointer-events:none}
+  #vin{background:radial-gradient(ellipse at 50% 48%,transparent 52%,rgba(2,5,18,.62) 100%)}
+  #tit{position:fixed;left:calc(var(--u)*4.4);top:calc(var(--u)*3.6);pointer-events:none;text-shadow:0 2px 24px rgba(2,6,22,.8)}
+  #tit h1{margin:0;font-weight:500;font-size:calc(var(--u)*3.3);letter-spacing:.01em;line-height:1.1}
+  #ins{margin-top:calc(var(--u)*.7);font-size:calc(var(--u)*1.72);font-weight:500;color:#e8eeff;min-height:1.4em;transition:opacity .45s}
+  #ins.aviso{color:#ffb199}
+  #ayuda{margin-top:calc(var(--u)*.5);font-size:max(13px,calc(var(--u)*1.2));color:#ffe0a0;max-width:calc(var(--u)*27);line-height:1.4}
+  .frase{position:fixed;pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .9s,transform .9s;text-shadow:0 2px 22px rgba(2,6,22,.95)}
+  .frase.ver{opacity:1;transform:none}
+  #ciencia{left:calc(var(--u)*4.4);bottom:calc(var(--u)*4.4);width:calc(var(--u)*34);padding:calc(var(--u)*1.5) calc(var(--u)*1.8);background:rgba(6,14,42,.72);border-radius:calc(var(--u)*.8)}
+  #ciencia p{margin:0;font-size:calc(var(--u)*1.62);line-height:1.38;font-weight:500}
+  #ciencia small{display:block;margin-top:calc(var(--u)*.9);font-size:max(10px,calc(var(--u)*.84));line-height:1.4;color:#b9c6ea}
+  #emo{left:calc(var(--u)*7);top:36%;font-size:calc(var(--u)*2.7);line-height:1.34;font-weight:400}
+  #emo b{font-weight:700}
+  #medico{position:fixed;bottom:calc(var(--u)*2.2);left:0;width:0;display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.7);pointer-events:none;opacity:0;transition:opacity .5s}
+  #medico i{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*1.7);border-radius:50%;border:2px solid var(--oro);box-shadow:0 0 22px rgba(244,185,66,.75),inset 0 0 18px rgba(244,185,66,.6);background:rgba(244,185,66,.14)}
+  #medico span{white-space:nowrap;font-size:calc(var(--u)*1.25);font-weight:600;color:#ffe0a0;text-shadow:0 1px 10px #020618}
+  #portada{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding-left:9vw;background:linear-gradient(90deg,rgba(4,9,30,.93) 0%,rgba(4,9,30,.72) 42%,rgba(4,9,30,.08) 78%);transition:opacity .9s}
+  #portada.fuera{opacity:0;pointer-events:none}
+  #portada h2{margin:0;font-size:calc(var(--u)*5.2);line-height:1.04;font-weight:600;letter-spacing:-.01em}
+  #portada p{margin:calc(var(--u)*1.8) 0 0;max-width:calc(var(--u)*36);font-size:calc(var(--u)*1.7);line-height:1.45;color:#d5def8}
+  button{font:inherit;color:inherit;cursor:pointer;border:0}
+  .btn{align-self:flex-start;margin-top:calc(var(--u)*3);padding:calc(var(--u)*1.15) calc(var(--u)*3);font-size:calc(var(--u)*1.7);font-weight:700;color:#0a1235;background:var(--oro);border-radius:99px}
+  .btn:hover{background:#ffcf6b}.btn:active{transform:scale(.98)}
+  button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #fin{position:fixed;left:calc(var(--u)*7);bottom:27%;opacity:0;pointer-events:none;transition:opacity .8s}#fin .btn{margin:0}#fin.ver{opacity:1;pointer-events:auto}
+  #ctl{position:fixed;right:calc(var(--u)*2);top:calc(var(--u)*2);display:flex;gap:8px;opacity:.0;transition:opacity .3s}#ctl.ver{opacity:.9}
+  #ctl button{padding:9px 15px;font-size:14px;font-weight:600;background:rgba(8,16,46,.78);border-radius:99px}#ctl button:hover{background:rgba(36,54,112,.95)}
+  #diag{position:fixed;right:16px;top:90px;font:12px/1.5 ui-monospace,Menlo,monospace;background:rgba(3,8,26,.85);padding:10px 14px;border-radius:8px;white-space:pre;display:none}
+  #error{display:none;position:fixed;inset:0;place-content:center;text-align:center;padding:10vw;font-size:20px;background:#0a1235}
+</style>
+</head>
+<body>
+<div class="capa" id="vin"></div>
+<header id="tit"><h1>05 Cirugía</h1><div id="ins" aria-live="polite"></div><div id="ayuda"></div></header>
+<div class="frase" id="ciencia"><p></p><small>1. National Cancer Institute. Tratamiento del cáncer de estómago [Internet]. Bethesda: National Cancer Institute [acceso el 23 de diciembre de 2026]. cancer.gov/espanol/tipos/estomago/tratamiento</small></div>
+<div class="frase" id="emo"><b>La luz vuelve a aparecer.</b><br>Y con ella, la posibilidad<br>de seguir <b>adelante.</b></div>
+<div id="medico"><span>Tú, el médico</span><i></i></div>
+<div id="fin"><button class="btn" id="otra">Volver a empezar</button></div>
+<div id="ctl"><button id="bson">Silenciar</button><button id="bpan">Pantalla completa</button><button id="brei">Reiniciar</button></div>
+<section id="portada"><h2>Estación 05<br>Cirugía</h2><p>Tú eres el médico y el alpinista es tu paciente. Mueve el mouse para caminar con él. En el quirófano, pasa la punta de la aguja sobre la línea para operar.</p><button class="btn" id="empezar">Empezar</button></section>
+<div id="diag"></div>
+<div id="error">Este navegador no pudo iniciar los gráficos 3D. Ábrelo en Google Chrome con la aceleración gráfica activada.</div>
+<script>/*CODIGO*/</script>
+</body>
+</html>

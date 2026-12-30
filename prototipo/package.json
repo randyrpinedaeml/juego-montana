@@ -1,0 +1,13 @@
+{
+  "name": "estacion-05-cirugia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node construir.mjs",
+    "dev": "node construir.mjs --servir"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

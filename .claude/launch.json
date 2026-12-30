@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "estacion-05", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "/Users/emluser/Documents/MATTERHORN/prototipo", "run", "dev"], "port": 5205 }
+  ]
+}
